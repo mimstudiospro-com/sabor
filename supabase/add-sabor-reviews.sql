@@ -25,9 +25,12 @@
 --   * public.user_roles + public.has_role (migration 0001)
 --   * auth.users (Supabase Auth) — Hiram's account is already an admin.
 --
--- This file's content is identical to supabase/schema.sql in this repo:
--- that file is the canonical copy for a fresh setup; this file is the
--- one to run in the main project's editor. Keep the two in sync.
+-- This file's SQL body is the first half of supabase/schema.sql in
+-- this repo: that file is the canonical copy for a fresh setup
+-- (reviews + Top 5 lists together); this file is the one to run in
+-- the main project's editor for the reviews table. Run
+-- supabase/add-top5-lists.sql after it for the Top 5 tables. Keep
+-- all three files in sync.
 
 -- 1. Table ---------------------------------------------------------------
 create table if not exists public.sabor_reviews (

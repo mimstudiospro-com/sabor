@@ -53,7 +53,29 @@ export type DictKey =
   | "notYourDesk"
   | "notYourDeskSub"
   | "noReviewsYet"
-  | "viewLive";
+  | "viewLive"
+  | "top5"
+  | "top5Sub"
+  | "emptyTop5Lists"
+  | "loadingTop5Lists"
+  | "top5Write"
+  | "top5WriteHeading"
+  | "top5EditHeading"
+  | "top5City"
+  | "top5Food"
+  | "top5Title"
+  | "top5Blurb"
+  | "top5Places"
+  | "top5PlaceName"
+  | "top5Note"
+  | "top5LinkedReview"
+  | "top5NoLinkedReview"
+  | "top5YourLists"
+  | "top5NoListHere"
+  | "top5ReadReview"
+  | "top5BackHome"
+  | "deleteTop5List"
+  | "deleteTop5ListConfirm";
 
 export const COPY: Record<DictKey, string> = {
   tagline: "Food reviews from Fort Wayne",
@@ -106,6 +128,28 @@ export const COPY: Record<DictKey, string> = {
   notYourDeskSub: "Only the site owner writes reviews. Everyone else just reads.",
   noReviewsYet: "No reviews yet.",
   viewLive: "view it live",
+  top5: "Top 5",
+  top5Sub: "Five places, ranked — one city, one food, by a curator.",
+  emptyTop5Lists: "No Top 5s yet — the first one is coming.",
+  loadingTop5Lists: "Loading the Top 5s…",
+  top5Write: "New Top 5",
+  top5WriteHeading: "Write a Top 5 list",
+  top5EditHeading: "Edit Top 5 list",
+  top5City: "City",
+  top5Food: "Food",
+  top5Title: "Title",
+  top5Blurb: "Blurb (optional)",
+  top5Places: "Places",
+  top5PlaceName: "Place name",
+  top5Note: "Note (optional)",
+  top5LinkedReview: "Linked review",
+  top5NoLinkedReview: "No linked review",
+  top5YourLists: "Your Top 5 lists",
+  top5NoListHere: "No Top 5 list here.",
+  top5ReadReview: "Read the review",
+  top5BackHome: "← Back home",
+  deleteTop5List: "Delete this list",
+  deleteTop5ListConfirm: "Click again to delete for good",
 };
 
 export function t(key: DictKey): string {

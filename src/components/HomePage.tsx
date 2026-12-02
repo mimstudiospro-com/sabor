@@ -1,8 +1,10 @@
 import { useState } from "react";
 import type { PlaceType, ReviewRow } from "../lib/reviews";
 import { PLACE_TYPES } from "../lib/reviews";
+import type { Top5ListRow } from "../lib/top5";
 import { t } from "../lib/i18n";
 import ReviewCard from "./ReviewCard";
+import Top5Card from "./Top5Card";
 
 type Filter = "all" | PlaceType;
 
@@ -11,11 +13,15 @@ export default function HomePage({
   loading,
   loadError,
   configured,
+  top5Lists,
+  top5Loading,
 }: {
   reviews: ReviewRow[];
   loading: boolean;
   loadError: string | null;
   configured: boolean;
+  top5Lists: Top5ListRow[];
+  top5Loading: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
 
@@ -44,7 +50,25 @@ export default function HomePage({
         )}
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <section aria-label={t("top5")}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-black tracking-tight text-white">{t("top5")}</h2>
+          <p className="text-sm text-zinc-500">{t("top5Sub")}</p>
+        </div>
+        {top5Loading ? (
+          <p className="py-10 text-center text-zinc-400">{t("loadingTop5Lists")}</p>
+        ) : top5Lists.length === 0 ? (
+          <p className="py-10 text-center text-zinc-400">{t("emptyTop5Lists")}</p>
+        ) : (
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {top5Lists.map((list) => (
+              <Top5Card key={list.id} list={list} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-black tracking-tight text-white">{t("latest")}</h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("latest")}>
           {(["all", ...PLACE_TYPES] as Filter[]).map((f) => (

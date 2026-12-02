@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { fetchPublishedReviews } from "./lib/reviews";
 import type { ReviewRow } from "./lib/reviews";
+import { fetchPublishedTop5Lists } from "./lib/top5";
+import type { Top5ListRow } from "./lib/top5";
 import { consumeOAuthReturn, fetchIsAdmin, getDisplayName, signOut, useSession } from "./lib/auth";
 import { parseHash } from "./lib/routes";
 import type { Route } from "./lib/routes";
@@ -10,6 +12,8 @@ import HomePage from "./components/HomePage";
 import ReviewPage from "./components/ReviewPage";
 import SignInPage from "./components/SignInPage";
 import ReviewEditor from "./components/ReviewEditor";
+import Top5Page from "./components/Top5Page";
+import Top5Editor from "./components/Top5Editor";
 
 function routeFromHash(): Route {
   return parseHash(window.location.hash);
@@ -20,6 +24,8 @@ function Shell() {
   const [reviews, setReviews] = useState<ReviewRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [top5Lists, setTop5Lists] = useState<Top5ListRow[]>([]);
+  const [top5Loading, setTop5Loading] = useState(true);
   const { user } = useSession();
   const [isAdmin, setIsAdmin] = useState(false);
 
@@ -43,6 +49,23 @@ function Shell() {
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Top 5 lists load separately from reviews: the fetch is defensive
+  // (it returns [] when the Top 5 tables do not exist yet), so the
+  // home page never waits on — or breaks over — the new tables.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchPublishedTop5Lists()
+      .then((lists) => {
+        if (!cancelled) setTop5Lists(lists);
+      })
+      .finally(() => {
+        if (!cancelled) setTop5Loading(false);
       });
     return () => {
       cancelled = true;
@@ -98,6 +121,11 @@ function Shell() {
                 {t("write")}
               </a>
             )}
+            {isAdmin && (
+              <a href="#/top5/write" className="text-zinc-300 hover:text-saffron">
+                {t("top5Write")}
+              </a>
+            )}
             {user ? (
               <>
                 <span className="hidden max-w-40 truncate text-xs text-zinc-500 sm:block" title={user.email}>
@@ -126,11 +154,19 @@ function Shell() {
       <main className="mx-auto max-w-5xl px-4 pb-16">
         {route.view === "review" ? (
           <ReviewPage slug={route.slug} />
+        ) : route.view === "top5" ? (
+          <Top5Page slug={route.slug} />
         ) : route.view === "signin" ? (
           <SignInPage />
         ) : route.view === "write" || route.view === "write-edit" ? (
           <ReviewEditor
             reviewId={route.view === "write-edit" ? route.id : null}
+            user={user}
+            isAdmin={isAdmin}
+          />
+        ) : route.view === "top5-write" || route.view === "top5-write-edit" ? (
+          <Top5Editor
+            listId={route.view === "top5-write-edit" ? route.id : null}
             user={user}
             isAdmin={isAdmin}
           />
@@ -140,6 +176,8 @@ function Shell() {
             loading={loading}
             loadError={loadError}
             configured={supabaseConfigured}
+            top5Lists={top5Lists}
+            top5Loading={top5Loading}
           />
         )}
       </main>
