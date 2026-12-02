@@ -63,10 +63,13 @@ export default function Top5Page({ slug }: { slug: string }) {
           {list.entries.map((entry) => (
             <li
               key={entry.id}
-              className="flex gap-4 rounded-2xl border border-line bg-panel p-4 sm:p-5"
+              className="flex gap-4 rounded-2xl border border-amber-500/15 bg-panel/80 p-4 shadow-[0_2px_24px_rgba(0,0,0,0.35)] transition-colors hover:border-saffron/40 sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saffron text-lg font-black text-black">
-                {entry.position}
+              <span
+                aria-hidden="true"
+                className="rank-medal flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-bold"
+              >
+                {String(entry.position).padStart(2, "0")}
               </span>
               <div className="min-w-0">
                 <h2 className="text-xl font-black tracking-tight text-white">{entry.place_name}</h2>

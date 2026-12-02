@@ -44,7 +44,7 @@ export default function HomePage({
         <p className="mx-auto mt-4 max-w-md text-lg text-zinc-300">{t("tagline")}</p>
         <p className="mx-auto mt-2 max-w-md text-sm text-zinc-500">{t("heroSub")}</p>
         {!configured && (
-          <p className="mx-auto mt-5 max-w-md rounded-xl border border-line bg-panel px-4 py-3 text-sm text-zinc-300">
+          <p className="mx-auto mt-5 max-w-md rounded-xl border border-amber-500/15 bg-panel/80 px-4 py-3 text-sm text-zinc-300">
             {t("notConnected")}
           </p>
         )}
@@ -77,10 +77,10 @@ export default function HomePage({
               type="button"
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
-              className={`rounded-full px-4 py-2 text-xs font-black uppercase tracking-wide transition-colors ${
+              className={`rounded-full px-4 py-2 text-xs font-black uppercase tracking-wide transition-all ${
                 filter === f
-                  ? "bg-saffron text-black"
-                  : "border border-line text-zinc-300 hover:border-saffron"
+                  ? "bg-saffron text-black shadow-[0_0_24px_rgba(245,158,11,0.45)]"
+                  : "border border-line text-zinc-300 hover:border-saffron hover:text-saffron"
               }`}
             >
               {filterLabel(f)}
@@ -96,9 +96,15 @@ export default function HomePage({
           {loadError}
         </p>
       ) : shown.length === 0 ? (
-        <p className="py-16 text-center text-zinc-400">{t("emptyReviews")}</p>
+        <div className="py-16 text-center">
+          <img src="./favicon.svg" alt="" className="mx-auto h-14 w-14 opacity-90" />
+          <p className="mx-auto mt-5 max-w-sm font-display text-2xl font-bold text-white">
+            Nothing here yet — but the table is set.
+          </p>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-zinc-400">{t("emptyReviews")}</p>
+        </div>
       ) : (
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div key={filter} className="mt-6 grid gap-4 md:grid-cols-2">
           {shown.map((review) => (
             <ReviewCard key={review.id} review={review} />
           ))}

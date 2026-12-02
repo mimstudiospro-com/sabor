@@ -7,7 +7,7 @@ export default function Stars({ rating }: { rating: number }) {
       <span className="relative inline-block leading-none whitespace-nowrap" aria-hidden="true">
         <span className="text-zinc-600">★★★★★</span>
         <span
-          className="absolute inset-0 overflow-hidden whitespace-nowrap text-saffron"
+          className="absolute inset-0 overflow-hidden whitespace-nowrap text-saffron drop-shadow-[0_0_6px_rgba(245,158,11,0.55)]"
           style={{ width: `${pct}%` }}
         >
           ★★★★★

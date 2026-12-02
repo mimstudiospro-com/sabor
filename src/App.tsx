@@ -105,10 +105,11 @@ function Shell() {
 
   return (
     <div className="min-h-screen bg-canvas text-zinc-100">
-      <header className="border-b border-line">
+      <header className="sticky top-0 z-20 border-b border-amber-500/15 bg-black/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
-          <a href="#/" className="flex items-baseline gap-2">
-            <span className="text-2xl font-black tracking-tight">
+          <a href="#/" className="flex items-center gap-2.5">
+            <img src="./favicon.svg" alt="" className="h-8 w-8" />
+            <span className="font-display text-2xl font-black tracking-tight">
               SA<span className="text-saffron">BOR</span>
             </span>
           </a>

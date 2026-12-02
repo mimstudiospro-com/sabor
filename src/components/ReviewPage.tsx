@@ -69,7 +69,7 @@ export default function ReviewPage({ slug }: { slug: string }) {
         <img
           src={review.cover_image_url}
           alt=""
-          className="mt-6 aspect-[16/9] w-full rounded-2xl border border-line object-cover"
+          className="mt-6 aspect-[16/10] w-full rounded-2xl border border-amber-500/15 object-cover"
         />
       )}
       <h1 className="mt-6 text-4xl font-black tracking-tight text-white sm:text-5xl">
