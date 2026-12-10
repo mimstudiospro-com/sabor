@@ -24,6 +24,11 @@ export const supabase: SupabaseClient | null =
         auth: {
           flowType: "pkce",
           detectSessionInUrl: true,
+          // Explicit (these are also the supabase-js defaults): the
+          // session survives reloads and refreshes itself, so signing
+          // in once on this site keeps the main-site account signed in.
+          persistSession: true,
+          autoRefreshToken: true,
         },
       })
     : null;
