@@ -23,7 +23,7 @@ export default function ReviewCard({ review }: { review: ReviewRow }) {
   return (
     <a
       href={`#/review/${review.slug}`}
-      className="rise group block overflow-hidden rounded-2xl border border-amber-500/15 bg-panel/80 shadow-[0_2px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-saffron/50 hover:shadow-[0_12px_40px_rgba(245,158,11,0.12)]"
+      className="rise group flex h-full flex-col overflow-hidden rounded-2xl border border-amber-500/15 bg-panel/80 shadow-[0_2px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-saffron/50 hover:shadow-[0_12px_40px_rgba(245,158,11,0.12)]"
     >
       {review.cover_image_url ? (
         <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -59,7 +59,7 @@ export default function ReviewCard({ review }: { review: ReviewRow }) {
           {meta && <p className="mt-1 text-sm text-zinc-400">{meta}</p>}
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-4 sm:px-5 sm:py-4">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 p-4 sm:px-5 sm:py-4">
         <span className="flex flex-wrap items-center gap-2">
           {!review.cover_image_url && (
             <span className="rounded-full bg-panel-2 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-saffron">

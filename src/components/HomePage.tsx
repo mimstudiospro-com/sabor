@@ -77,7 +77,7 @@ export default function HomePage({
               type="button"
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
-              className={`rounded-full px-4 py-2 text-xs font-black uppercase tracking-wide transition-all ${
+              className={`flex-1 whitespace-nowrap rounded-full px-4 py-2 text-center text-xs font-black uppercase tracking-wide transition-all sm:flex-none ${
                 filter === f
                   ? "bg-saffron text-black shadow-[0_0_24px_rgba(245,158,11,0.45)]"
                   : "border border-line text-zinc-300 hover:border-saffron hover:text-saffron"

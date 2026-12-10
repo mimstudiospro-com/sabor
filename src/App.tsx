@@ -108,12 +108,17 @@ function Shell() {
     <div className="min-h-screen bg-canvas text-zinc-100">
       <header className="sticky top-0 z-20 border-b border-amber-500/15 bg-black/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
-          <a href="#/" className="flex items-center gap-2.5">
-            <img src="./favicon.svg" alt="" className="h-8 w-8" />
-            <span className="font-display text-2xl font-black tracking-tight">
-              SA<span className="text-saffron">BOR</span>
+          <div className="flex flex-col gap-1">
+            <a href="#/" className="flex items-center gap-2.5">
+              <img src="./favicon.svg" alt="" className="h-8 w-8" />
+              <span className="font-display text-2xl font-black tracking-tight">
+                SA<span className="text-saffron">BOR</span>
+              </span>
+            </a>
+            <span className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 lg:block">
+              {t("tagline")}
             </span>
-          </a>
+          </div>
           <nav className="flex items-center gap-4 text-sm font-bold">
             <a href="#/" className="text-zinc-300 hover:text-saffron">
               {t("reviews")}
@@ -147,9 +152,6 @@ function Shell() {
               </a>
             )}
           </nav>
-          <span className="hidden w-full text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 lg:block">
-            {t("tagline")}
-          </span>
         </div>
       </header>
 
@@ -187,18 +189,18 @@ function Shell() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-zinc-500 sm:flex-row">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-4 py-6 text-sm text-zinc-500 sm:flex-row sm:items-center">
           <span>
             <span className="font-black text-zinc-300">Sabor</span> — {t("footerLine")}
           </span>
-          <span className="flex items-center gap-4">
+          <span className="flex shrink-0 flex-wrap items-center gap-4">
             <a href="#/privacy" className="font-bold text-zinc-400 hover:text-saffron">
               Privacy
             </a>
             <a href="#/terms" className="font-bold text-zinc-400 hover:text-saffron">
               Terms
             </a>
-            <span>© {new Date().getFullYear()} mimstudiospro</span>
+            <span className="whitespace-nowrap">© {new Date().getFullYear()} mimstudiospro</span>
           </span>
         </div>
       </footer>
