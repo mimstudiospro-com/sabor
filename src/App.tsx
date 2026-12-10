@@ -14,6 +14,7 @@ import SignInPage from "./components/SignInPage";
 import ReviewEditor from "./components/ReviewEditor";
 import Top5Page from "./components/Top5Page";
 import Top5Editor from "./components/Top5Editor";
+import LegalPage from "./components/LegalPage";
 
 function routeFromHash(): Route {
   return parseHash(window.location.hash);
@@ -153,7 +154,9 @@ function Shell() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pb-16">
-        {route.view === "review" ? (
+        {route.view === "privacy" || route.view === "terms" ? (
+          <LegalPage kind={route.view} />
+        ) : route.view === "review" ? (
           <ReviewPage slug={route.slug} />
         ) : route.view === "top5" ? (
           <Top5Page slug={route.slug} />
@@ -188,7 +191,15 @@ function Shell() {
           <span>
             <span className="font-black text-zinc-300">Sabor</span> — {t("footerLine")}
           </span>
-          <span>© {new Date().getFullYear()} Sabor</span>
+          <span className="flex items-center gap-4">
+            <a href="#/privacy" className="font-bold text-zinc-400 hover:text-saffron">
+              Privacy
+            </a>
+            <a href="#/terms" className="font-bold text-zinc-400 hover:text-saffron">
+              Terms
+            </a>
+            <span>© {new Date().getFullYear()} mimstudiospro</span>
+          </span>
         </div>
       </footer>
     </div>

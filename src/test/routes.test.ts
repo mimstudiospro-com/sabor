@@ -7,6 +7,8 @@ describe("parseHash", () => {
     expect(parseHash("")).toEqual({ view: "home" });
     expect(parseHash("#/review/cafe-ole")).toEqual({ view: "review", slug: "cafe-ole" });
     expect(parseHash("#/signin")).toEqual({ view: "signin" });
+    expect(parseHash("#/privacy")).toEqual({ view: "privacy" });
+    expect(parseHash("#/terms")).toEqual({ view: "terms" });
     expect(parseHash("#/write")).toEqual({ view: "write" });
     expect(parseHash("#/write/00000000-0000-4000-8000-000000000000")).toEqual({
       view: "write-edit",
