@@ -1,8 +1,25 @@
 import { createClient } from "@supabase/supabase-js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+// Env values pasted with surrounding quotes/whitespace (a real past
+// incident) must not reach createClient: an invalid URL throws at
+// module load and white-screens the whole site. Sanitize, validate,
+// and fall back to "unconfigured" (public pages still load) instead.
+function cleanEnv(value: string | undefined): string | undefined {
+  const cleaned = value?.trim().replace(/^["']|["']$/g, "").trim();
+  return cleaned || undefined;
+}
+function validUrl(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+const url = validUrl(cleanEnv(import.meta.env.VITE_SUPABASE_URL as string | undefined));
+const key = cleanEnv(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined);
 
 /** True only when both env vars are set. */
 export const supabaseConfigured = Boolean(url && key);

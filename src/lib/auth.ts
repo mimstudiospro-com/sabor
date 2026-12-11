@@ -115,7 +115,12 @@ export function consumeOAuthReturn(): string | null {
 /** Sign out the current user. */
 export async function signOut(): Promise<void> {
   if (!supabaseConfigured || !supabase) return;
-  await supabase.auth.signOut();
+  try {
+    await supabase.auth.signOut();
+  } catch {
+    // Offline sign-out: supabase-js clears the local session anyway;
+    // never surface an unhandled rejection from the header button.
+  }
 }
 
 /**
@@ -129,10 +134,14 @@ export async function signOut(): Promise<void> {
  */
 export async function fetchIsAdmin(userId: string | null): Promise<boolean> {
   if (!supabaseConfigured || !supabase || !userId) return false;
-  const { data, error } = await supabase.rpc("has_role", {
-    _user_id: userId,
-    _role: "admin",
-  });
-  if (error) return false;
-  return data === true;
+  try {
+    const { data, error } = await supabase.rpc("has_role", {
+      _user_id: userId,
+      _role: "admin",
+    });
+    if (error) return false;
+    return data === true;
+  } catch {
+    return false;
+  }
 }

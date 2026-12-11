@@ -54,7 +54,7 @@ export default function Top5Page({ slug }: { slug: string }) {
       <p className="mt-3 text-lg text-zinc-300">
         Top 5 {list.food_type} in {list.city}
       </p>
-      {list.blurb.trim() && <p className="mt-2 text-sm text-zinc-400">{list.blurb}</p>}
+      {(list.blurb ?? "").trim() && <p className="mt-2 text-sm text-zinc-400">{list.blurb}</p>}
 
       {list.entries.length === 0 ? (
         <p className="py-16 text-center text-zinc-400">{t("emptyTop5Lists")}</p>
@@ -73,7 +73,7 @@ export default function Top5Page({ slug }: { slug: string }) {
               </span>
               <div className="min-w-0">
                 <h2 className="text-xl font-black tracking-tight text-white">{entry.place_name}</h2>
-                {entry.note.trim() && <p className="mt-1 text-sm text-zinc-300">{entry.note}</p>}
+                {(entry.note ?? "").trim() && <p className="mt-1 text-sm text-zinc-300">{entry.note}</p>}
                 {entry.review && (
                   <a
                     href={`#/review/${entry.review.slug}`}

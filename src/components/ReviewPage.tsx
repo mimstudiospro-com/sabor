@@ -58,7 +58,7 @@ export default function ReviewPage({ slug }: { slug: string }) {
   const meta = [review.cuisine, review.area, review.price_range]
     .filter((part): part is string => Boolean(part))
     .join(" · ");
-  const body = review.body_en.trim();
+  const body = (review.body_en ?? "").trim();
 
   return (
     <article className="mx-auto max-w-2xl pt-10 sm:pt-14">

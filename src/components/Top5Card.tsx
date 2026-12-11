@@ -13,7 +13,7 @@ export default function Top5Card({ list }: { list: Top5ListRow }) {
       <p className="mt-1 text-sm text-zinc-400">
         Top 5 {list.food_type} in {list.city}
       </p>
-      {list.blurb.trim() && <p className="mt-2 text-sm text-zinc-300">{list.blurb}</p>}
+      {(list.blurb ?? "").trim() && <p className="mt-2 text-sm text-zinc-300">{list.blurb}</p>}
       <span className="mt-auto inline-block pt-4 text-sm font-bold text-saffron transition-transform duration-300 group-hover:translate-x-1">
         See the five →
       </span>

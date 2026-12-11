@@ -55,25 +55,26 @@ export default function Top5Editor({
 
   useEffect(() => {
     if (!user || !isAdmin) return;
+    let cancelled = false;
     if (listId) {
       setLoading(true);
       fetchAdminTop5List(listId)
         .then((row) => {
-          if (row) {
+          if (!cancelled && row) {
             setExisting(row);
             setTitle(row.title);
             setSlug(row.slug);
             setSlugTouched(true);
             setCity(row.city);
             setFoodType(row.food_type);
-            setBlurb(row.blurb);
+            setBlurb(row.blurb ?? "");
             const filled = blankTop5Entries();
             for (const entry of row.entries) {
               if (entry.position >= 1 && entry.position <= TOP5_SIZE) {
                 filled[entry.position - 1] = {
                   place_name: entry.place_name,
                   review_id: entry.review_id,
-                  note: entry.note,
+                  note: entry.note ?? "",
                 };
               }
             }
@@ -81,17 +82,31 @@ export default function Top5Editor({
           }
         })
         .catch((e: unknown) => {
-          setLoadError(e instanceof Error ? e.message : "Failed to load the list");
+          if (!cancelled)
+            setLoadError(e instanceof Error ? e.message : "Failed to load the list");
         })
-        .finally(() => setLoading(false));
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
     } else {
       fetchAdminTop5Lists()
-        .then(setMine)
-        .catch(() => setMine([]));
+        .then((rows) => {
+          if (!cancelled) setMine(rows);
+        })
+        .catch(() => {
+          if (!cancelled) setMine([]);
+        });
     }
     fetchPublishedReviews()
-      .then(setReviews)
-      .catch(() => setReviews([]));
+      .then((rows) => {
+        if (!cancelled) setReviews(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setReviews([]);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [listId, user, isAdmin]);
 
   if (!user) {

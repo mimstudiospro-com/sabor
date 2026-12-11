@@ -32,6 +32,26 @@ describe("supabase client (main-site account system)", () => {
     );
   });
 
+  it("strips surrounding quotes from env values instead of crashing", async () => {
+    vi.stubEnv("VITE_SUPABASE_URL", '"https://freqksgnswajwhfbubec.supabase.co"');
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", '"sb_publishable_test"');
+    const mod = await import("../lib/supabase");
+    expect(mod.supabaseConfigured).toBe(true);
+    expect(mockCreateClient).toHaveBeenCalledWith(
+      "https://freqksgnswajwhfbubec.supabase.co",
+      "sb_publishable_test",
+      expect.anything(),
+    );
+  });
+
+  it("creates no client when the URL is invalid, so public pages still load", async () => {
+    vi.stubEnv("VITE_SUPABASE_URL", "not a url");
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test");
+    const mod = await import("../lib/supabase");
+    expect(mod.supabaseConfigured).toBe(false);
+    expect(mockCreateClient).not.toHaveBeenCalled();
+  });
+
   it("creates no client when the env vars are missing, so public pages still load", async () => {
     await import("../lib/supabase");
     expect(mockCreateClient).not.toHaveBeenCalled();

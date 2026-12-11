@@ -57,11 +57,12 @@ export default function ReviewEditor({
 
   useEffect(() => {
     if (!user || !isAdmin) return;
+    let cancelled = false;
     if (reviewId) {
       setLoading(true);
       fetchAdminReview(reviewId)
         .then((row) => {
-          if (row) {
+          if (!cancelled && row) {
             setExisting(row);
             setPlaceName(row.place_name);
             setSlug(row.slug);
@@ -71,19 +72,29 @@ export default function ReviewEditor({
             setArea(row.area ?? "");
             setRating(row.rating);
             setPriceRange(row.price_range ?? "");
-            setBodyEn(row.body_en);
+            setBodyEn(row.body_en ?? "");
             setCoverUrl(row.cover_image_url ?? "");
           }
         })
         .catch((e: unknown) => {
-          setLoadError(e instanceof Error ? e.message : "Failed to load the review");
+          if (!cancelled)
+            setLoadError(e instanceof Error ? e.message : "Failed to load the review");
         })
-        .finally(() => setLoading(false));
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
     } else {
       fetchAdminReviews()
-        .then(setMine)
-        .catch(() => setMine([]));
+        .then((rows) => {
+          if (!cancelled) setMine(rows);
+        })
+        .catch(() => {
+          if (!cancelled) setMine([]);
+        });
     }
+    return () => {
+      cancelled = true;
+    };
   }, [reviewId, user, isAdmin]);
 
   if (!user) {

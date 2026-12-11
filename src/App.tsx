@@ -65,6 +65,9 @@ function Shell() {
       .then((lists) => {
         if (!cancelled) setTop5Lists(lists);
       })
+      .catch(() => {
+        if (!cancelled) setTop5Lists([]);
+      })
       .finally(() => {
         if (!cancelled) setTop5Loading(false);
       });
