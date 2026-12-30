@@ -5,6 +5,7 @@ import type { Top5ListRow } from "../lib/top5";
 import { t } from "../lib/i18n";
 import ReviewCard from "./ReviewCard";
 import Top5Card from "./Top5Card";
+import Reveal from "./Reveal";
 
 type Filter = "all" | PlaceType;
 
@@ -38,11 +39,11 @@ export default function HomePage({
   return (
     <>
       <section className="pb-8 pt-10 text-center sm:pt-14">
-        <h1 className="text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl">
+        <h1 className="hero-rise text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl">
           SA<span className="text-saffron">BOR</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-lg text-zinc-300">{t("tagline")}</p>
-        <p className="mx-auto mt-2 max-w-md text-sm text-zinc-500">{t("heroSub")}</p>
+        <p className="hero-rise mx-auto mt-4 max-w-md text-lg text-zinc-300" style={{ animationDelay: "90ms" }}>{t("tagline")}</p>
+        <p className="hero-rise mx-auto mt-2 max-w-md text-sm text-zinc-500" style={{ animationDelay: "180ms" }}>{t("heroSub")}</p>
         {!configured && (
           <p className="mx-auto mt-5 max-w-md rounded-xl border border-amber-500/15 bg-panel/80 px-4 py-3 text-sm text-zinc-300">
             {t("notConnected")}
@@ -61,8 +62,10 @@ export default function HomePage({
           <p className="py-10 text-center text-zinc-400">{t("emptyTop5Lists")}</p>
         ) : (
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {top5Lists.map((list) => (
-              <Top5Card key={list.id} list={list} />
+            {top5Lists.map((list, i) => (
+              <Reveal key={list.id} delay={Math.min(i, 5) * 60} className="h-full">
+                <Top5Card list={list} />
+              </Reveal>
             ))}
           </div>
         )}
@@ -105,8 +108,10 @@ export default function HomePage({
         </div>
       ) : (
         <div key={filter} className="mt-6 grid gap-4 md:grid-cols-2">
-          {shown.map((review) => (
-            <ReviewCard key={review.id} review={review} />
+          {shown.map((review, i) => (
+            <Reveal key={review.id} delay={Math.min(i, 5) * 60} className="h-full">
+              <ReviewCard review={review} />
+            </Reveal>
           ))}
         </div>
       )}
